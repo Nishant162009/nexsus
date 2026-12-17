@@ -1,7 +1,7 @@
 {
   "name": "nexus-browser",
   "productName": "NEXUS",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "NEXUS - a personal AI-powered desktop browser",
   "main": "./out/main/index.js",
   "private": true,

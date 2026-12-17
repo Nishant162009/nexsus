@@ -1,6 +1,7 @@
 # Builds the Windows installer and publishes it as a GitHub Release whenever a version tag (v0.1.1, ...) is pushed.
 # Installed copies of NEXUS then offer the update by themselves. No personal token is needed:
 # GitHub gives every run its own temporary one (GITHUB_TOKEN).
+# The owner and repo to publish to come from "build.publish" in package.json.
 name: Release
 
 on:
@@ -27,7 +28,11 @@ jobs:
       - run: npm test
       - run: npx electron-vite build
 
+      - name: Check the installer icon exists
+        shell: bash
+        run: test -f build/icon.png || (echo "build/icon.png is missing from the repo" && exit 1)
+
       - name: Package and publish
-        run: npx electron-builder --win nsis --publish always -c.publish.provider=github -c.publish.owner=${{ github.repository_owner }} -c.publish.repo=${{ github.event.repository.name }}
+        run: npx electron-builder --win nsis --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
